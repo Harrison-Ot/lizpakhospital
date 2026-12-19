@@ -166,6 +166,7 @@ Connect the Git repository to Cloudflare Pages and use these settings:
 | Build output directory | `out` |
 | Root directory | `/` |
 | Node.js version | `22` or later |
+| Deploy command | Leave unset (Pages deploys the output directory) |
 
 Set `NEXT_PUBLIC_SITE_URL` in the Pages production environment to the canonical public origin, such as `https://www.example.org`. It is embedded at build time and used for metadata, sitemap URLs, and the robots sitemap reference. If unset, those locations use `https://lizpak.example` as a placeholder.
 
@@ -176,7 +177,9 @@ npm ci
 npm run build
 ```
 
-The generated `out/` directory contains the site to deploy. `public/_redirects` preserves the legacy `/home` redirect on Cloudflare Pages. Since this is a static export, server-only Next.js features are unavailable. Next.js image optimization is disabled; images are served as static files. Tailwind CSS 4 is configured through Turbopack. Google fonts are configured through `next/font/google`, so production builds need network access to fetch font files unless they are otherwise available to the build environment.
+The generated `out/` directory contains the site to deploy. In Cloudflare, create a **Pages** project connected to this repository. Do not use a Workers build/deploy command such as `npx wrangler deploy` or the Worker preset: those commands run OpenNext and expect a server bundle under `.next`, while this project deliberately outputs static files under `out`. If the project was created as a Worker, create a Pages project instead and use the settings above.
+
+`public/_redirects` preserves the legacy `/home` redirect, and `public/_headers` sets basic security response headers. Since this is a static export, server-only Next.js features are unavailable. Next.js image optimization is disabled; images are served as static files. Tailwind CSS 4 is configured through Turbopack. Google fonts are configured through `next/font/google`, so production builds need network access to fetch font files unless they are otherwise available to the build environment.
 
 ## Current scope and launch review
 
