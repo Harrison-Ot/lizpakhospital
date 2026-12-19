@@ -7,7 +7,7 @@ export const metadata = { title: "Patient Information", description: "Helpful vi
 const items = [
   { title: "Ask about your visit", body: "Contact the hospital before travelling to confirm current service availability, hours, directions, and any visit requirements." },
   { title: "Bring questions", body: "If you are enquiring about a particular service, write down your non-sensitive questions so you can ask the hospital team." },
-  { title: "Check arrangements", body: "Opening hours, appointment processes, payment methods, insurance arrangements, and visiting information have not been confirmed for this website." },
+  { title: "Check arrangements", body: "The supplied draft lists department hours and mentions SHA, private insurance, cash, and mobile money. Confirm current hours, payment and insurance arrangements, and visiting guidance with the hospital before relying on them." },
 ];
 
 export default function PatientInformationPage() {
