@@ -153,17 +153,30 @@ See [`public/videos/README.md`](public/videos/README.md) for the video-slot note
 
 ## Configuration and deployment
 
-`NEXT_PUBLIC_SITE_URL` is an optional public environment variable used for the metadata base URL, sitemap URLs, and robots sitemap reference. Set it to the production origin (for example, `https://www.example.org`) when deploying. Without it, those locations use `https://lizpak.example` as a placeholder.
+This project is configured for a static export hosted on Cloudflare Pages. The Pages build creates the deployable site in `out/`.
 
-The project can be deployed to a Next.js-compatible host. A typical production sequence is:
+### Cloudflare Pages settings
+
+Connect the Git repository to Cloudflare Pages and use these settings:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | Next.js (Static HTML Export) or None |
+| Build command | `npm run build` |
+| Build output directory | `out` |
+| Root directory | `/` |
+| Node.js version | `22` or later |
+
+Set `NEXT_PUBLIC_SITE_URL` in the Pages production environment to the canonical public origin, such as `https://www.example.org`. It is embedded at build time and used for metadata, sitemap URLs, and the robots sitemap reference. If unset, those locations use `https://lizpak.example` as a placeholder.
+
+Cloudflare Pages builds from the repository with:
 
 ```bash
 npm ci
 npm run build
-npm run start
 ```
 
-The project configuration enables Next.js `cacheComponents` and `partialPrefetching`, and configures Tailwind CSS 4 through Turbopack. The global stylesheet defines the design tokens and imports Tailwind. Google fonts are configured through `next/font/google`; production builds may need network access to fetch font files unless the fonts are otherwise available to the build environment.
+The generated `out/` directory contains the site to deploy. `public/_redirects` preserves the legacy `/home` redirect on Cloudflare Pages. Since this is a static export, server-only Next.js features are unavailable. Next.js image optimization is disabled; images are served as static files. Tailwind CSS 4 is configured through Turbopack. Google fonts are configured through `next/font/google`, so production builds need network access to fetch font files unless they are otherwise available to the build environment.
 
 ## Current scope and launch review
 
