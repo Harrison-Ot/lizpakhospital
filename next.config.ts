@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cloudflare Pages serves the app as a static export with no Next.js server.
+  output: "export",
+  images: {
+    // Static exports do not include Next.js' runtime image optimizer.
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
