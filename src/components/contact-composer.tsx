@@ -14,7 +14,7 @@ export function ContactComposer({ recipient, isDemo }: { recipient: string; isDe
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (isDemo || !recipient) {
-      setStatus("This is a presentation preview. A verified Lizpak email address is needed before enquiries can be sent.");
+      setStatus("A verified Lizpak email address is needed before an enquiry can be prepared.");
       return;
     }
     const subject = encodeURIComponent(`Website enquiry: ${topic}`);
