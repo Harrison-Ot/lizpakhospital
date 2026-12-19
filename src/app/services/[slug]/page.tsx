@@ -4,8 +4,6 @@ import { notFound } from "next/navigation";
 import { ContactCta, Eyebrow } from "@/components/ui";
 import { proposedServices } from "@/content/hospital";
 
-export const instant = false;
-
 export function generateStaticParams() { return proposedServices.map(({slug})=>({slug})); }
 
 export async function generateMetadata({ params }: { params: Promise<{slug:string}> }) {
